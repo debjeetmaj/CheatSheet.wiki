@@ -2,4 +2,5 @@
 Welcome to the CheatSheet wiki!
 Here you can find small points to remember on various programming languages
 
-1. (C++ cheats) (./cpp.md)
+1. [C++ cheats] (./cpp)
+
