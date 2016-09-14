@@ -94,14 +94,15 @@ extern const double PI; //PI has single translational memory in all such usages
 I feel method 2 is better, [stackoverflow discussion](http://stackoverflow.com/questions/2268749/defining-global-constant-in-c)
 
 ##auto keyword
+all variables locally defined are implicitly **auto**, so auto keyword had not much use.
 c++11 has special meaning to **auto** keyword, i.e., automatic type deduction
 ```
 auto a = 5 + 3; // a is automatically int type
 //my most useful usecase
-vector<int> c;
-c.push_back(2);
-c.push_back(3);
-for(auto i: c){ // 
+vector<int> c {2,3};
+//very useful when vector stores complicated data types
+for(auto i: c) // for each loop present in c++11 and above
+{
 	cout << i <<" ";
 }
 
