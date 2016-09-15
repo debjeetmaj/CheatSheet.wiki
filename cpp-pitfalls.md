@@ -65,3 +65,48 @@ int &b=a;
 b = c; //both b which is a is assigned valueof c, no reference changed
 ```
 references should be preffered over pointers if both can be exchangebly used
+
+##Constructors which share code
+```
+class Bar{
+	int a;
+	Bar(){
+		//code performs x task	
+	}
+	Bar(int x){
+		//x task required lemme call Bar()
+		Bar() // compiles but does not work as expected(before c++11)
+		//code performs y task
+	}
+};
+```
+TODO:But why does it not work?
+
+###Solution 1
+```
+class Bar{
+	int a;
+	void x(){
+		//code performs x task	
+	}
+	Bar(){
+		x();
+	}
+	Bar(int x){
+		x();
+		//code performs y task
+	}
+};
+```
+###Solution 2(c++11)
+```
+class Bar{
+	int a;
+	Bar(){
+		//code performs x task	
+	}
+	Bar(int x) : Bar(){
+		//code performs y task
+	}
+};
+```
