@@ -1,0 +1,94 @@
+#C++ STL cheatsheet
+##Containers
+There are three types of container classes in STL, namely
+1. **Sequence Containers** : These maintain the some oreder of elements. eg. deque, array, list, vector, etc.
+2. **Associative Containers** : Associative containers automatically sort the input,when inserted using some comparator. Eg. set, multiset, map, multimap, etc.
+3. **Container Adapters** : Special predefined containers for specific usage. eg. stack,queue, priority_queue, etc.
+
+###[vector]
+a dynamic array
+
+###[deque] (http://www.cplusplus.com/reference/deque/deque/)
+A double ended queue that can grow from both ends, implemented using a dynamic array.
+```
+#include<deque>
+int main(){
+    deque<int> dq;
+    
+    dq.push_back(3); // 3
+    dq.push_front(4); // 4 3
+    dq.push_back(5); // 4 3 5
+    dq.push_back(6); // 4 3 5 6
+    dq.push_front(6); // 6 4 3 5 6
+
+    dq.pop_back(); // 6 4 3 5
+    dq.pop_front(); // 4 3 5
+    
+    //random access is possible in O(1)
+    cout << dq[1] ; // 3 
+}
+```
+
+###[list] (http://www.cplusplus.com/reference/list/list/)
+A double ended linked list 
+
+###[set] (http://www.cplusplus.com/reference/set/set/)
+The set is ordered according to the keys, not their absolute position in container. The elements follow a strict ordering at all times. Therefore there the keys are unique.
+It is implemented as a balanced binary search tree \(a red black tree\), therefore guarantees O(log n) insertion, deletion, search.
+```
+#include<set>
+int main(){
+    set<int> s;
+    s.insert(2);
+    s.insert(10);
+    s.insert(12); 
+
+    // returns iterators to respective search
+    s.find(11); //returns end()
+    s.lower_bound(11); // returns 11 (least element >= search item )
+    s.upper_bound(2); // returns 10 (least element > search item)
+    s.count(2); // returns 1 if item in set else 0 
+
+    // deletion ,specify position using iterators
+    s.erase(s.find(2)); //deletes 2
+
+
+}
+```
+
+###[map] (http://www.cplusplus.com/reference/map/map/)
+Similar to set, it is a balanced BST but elements are key value pairs. The ordering is again on keys.
+```
+#include<map>
+int main(){
+    map<int,int> m;
+    //insert 
+    m[1]=3;
+    m[5]=4;
+    m[8]=4;
+
+    //search
+    m.lower_bound(6); //returns iterator to (8,4)
+}
+```
+
+##Iterators
+Every container class can be traversed using a iterator, without worrying about the order of container classes.
+An iterator points to an object in the container.
+It is done using following overloaded operators
+1. **Operator++** : increment to next member
+2. **Operator--** : increment to previous member
+3. **Operator\*** : derefernce the object, pointed by the iterator
+4. **Operator==** : compare two iterators point to the same element
+5. **Operator=**  : assign the iterator 
+
+Apart from operators each container has some special methods that return some special iterators
+1. begin() : points to the first element of container
+2. end() : points to next to last element of container
+3. cbegin() : readonly begin
+4. cend() : readonly end
+
+iterators are declared as container::iterator or container::cons_iterator(readonly)
+
+##Algorithms
+these are special algorithms available to be used with containers.
