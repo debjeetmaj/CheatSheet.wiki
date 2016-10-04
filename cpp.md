@@ -107,4 +107,7 @@ for(auto i: c) // for each loop present in c++11 and above
 }
 
 ```
+##Functions
+###inline functions
+
 
