@@ -2,9 +2,9 @@
 ##Containers
 There are three types of container classes in STL, namely
 
-1. **Sequence Containers** : These maintain the some order of elements. eg. deque, array, list, vector, etc.
-2. **Associative Containers** : Associative containers automatically sort the input,when inserted using some comparator. Eg. set, multiset, map, multimap, etc.
-3. **Container Adapters** : Special predefined containers for specific usage. eg. stack,queue, priority_queue, etc.
+1. **Sequence Containers**      : These maintain the sequence of insertion of elements. eg. deque, array, list, vector, etc.
+2. **Associative Containers**   : Associative containers automatically sort the input,when inserted using some comparator. Eg. set, multiset, map, multimap, etc.
+3. **Container Adapters**       : Special predefined containers for specific usage. eg. stack,queue, priority_queue, etc.
 
 ###[vector] (http://www.cplusplus.com/reference/vector/vector/)
 a dynamic array, which resized when more memory is needed
@@ -53,8 +53,6 @@ int main(){
 
     // deletion ,specify position using iterators
     s.erase(s.find(2)); //deletes 2
-
-
 }
 ```
 
@@ -70,9 +68,56 @@ int main(){
     m[8]=4;
 
     //search
-    m.lower_bound(6); //returns iterator to (8,4)
+    map<int,int>::iterator i= m.lower_bound(6); //returns iterator to (8,4)
+    cout << i->first << " " << i->second; // accessing the iterator
 }
 ```
+
+Storing objects as a key when objects do not have operator< overloaded. 
+The comparator if passed overrides the operator< if defined.
+```
+#include<bits/stdc++.h>
+using namespace std;
+
+// custom comparator object can be passed to any associative comparator, with pair<in,int> as key
+// here pair<int,int> stores an interval (lhs,rhs)
+struct Compare{
+    bool operator()(const pair<int,int>& a,const pair<int,int>& b) const{
+        return a.second < b.first;
+    }
+};
+
+typedef map<pair<int,int>,long,Compare> mymap;
+int main(){
+    int n;
+    cin >> n;
+    //map stores non-overlapping intervals
+    mymap m;
+    for(int i=0;i<n;i++){
+        int a,b;
+        cin >> a >> b;
+        m[make_pair(a,b)]=0;
+    }
+    cout << m.size()<<endl;
+    
+    for(mymap::iterator i= m.begin(); i!=m.end(); i++)
+    {
+        pair<int,int> p = i->first;
+        cout << p.first << " "<< p.second << endl;
+    }
+
+    int a;
+    cout << "Enter a search item : ";
+    cin >> a;
+    mymap::iterator i=m.lower_bound(make_pair(a,a));
+    if(i!=m.end()){
+        pair<int,int> p = i->first;
+        cout << p.first << " " << p.second << endl;
+    }
+}
+
+```
+
 
 ##Iterators
 Every container class can be traversed using a iterator, without worrying about the order of container classes.
