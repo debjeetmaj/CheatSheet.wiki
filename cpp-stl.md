@@ -47,7 +47,7 @@ int main(){
 
     // returns iterators to respective search
     s.find(11); //returns end()
-    s.lower_bound(11); // returns 11 (least element >= search item )
+    s.lower_bound(11); // returns 12 (least element >= search item )
     s.upper_bound(2); // returns 10 (least element > search item)
     s.count(2); // returns 1 if item in set else 0 
 
