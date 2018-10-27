@@ -141,7 +141,21 @@ Apart from operators each container has some special methods that return some sp
 5. **rbegin()** : Return reverse iterator to reverse beginning
 6. **rend()**   : Return reverse iterator to reverse end
 
-iterators are declared as container::iterator or container::cons_iterator(readonly)
+iterators are declared as container::iterator or container::const_iterator(readonly)
+
+
+```
+// iterator declaration syntax
+// the reverseArray function below.
+vector<int> reverseArray(vector<int> a) {
+    vector<int> b ;
+    for(vector<int>::reverse_iterator rit = a.rbegin(); rit!=a.rend();++rit){
+        b.push_back(*rit);    
+    }
+    return b;
+}
+```
+
 
 ## Algorithms
 These are special algorithms available to be used with containers.
