@@ -1,6 +1,6 @@
-#C++ Pitfalls
+# C++ Pitfalls
 
-##Reading a string
+## Reading a string
 
 When we are reading a string with getline() and previously have read a numeric by cin, we may come accross some trouble.
 
@@ -22,21 +22,21 @@ Output:
 ```
 std::cin when reading the numeric leaves the newline in buffer, causing the getline to take the '\\n' 
 
-###Solution
+### Solution
 this line removes extranneous newlines
 ```
 std::cin.ignore(32767, '\n'); // ignore up to 32767 characters until a \\n is removed
 ```
 
-##Declaring a pointer
+## Declaring a pointer
 ```
 int* a,b; // here a is a int pointer b is an int variable
 int *c,*d; // both c and d are int pointers,good practice is to place the * near the variable
 ```
 People often use statement one to get result of statement two.
 
-##Pointers and const
-###1. Pointers to const
+## Pointers and const
+### 1. Pointers to const
 ```
 const int a{5};
 int b{10};
@@ -44,7 +44,7 @@ int *c = &a; //compiler error cannot convert const int* to int*
 const int *d=&b; //valid const int* can hold a non const value
 *d = 11; //illegal d is const int*
 ```
-###2. Constant Pointers
+### 2. Constant Pointers
 ```
 int a {10},c{20};
 int *const b=&a; // constant pointer, it will point to same location always
@@ -56,7 +56,7 @@ const int a{100};
 int *const b=&a;
 ```
 
-##References
+## References
 They are alias to the variables, but are always of const type, i.e., const pointers with implicit dereferencing
 ```
 int a{10},c{20};
@@ -66,7 +66,7 @@ b = c; //both b which is a is assigned valueof c, no reference changed
 ```
 references should be preffered over pointers if both can be exchangebly used
 
-##Constructors which share code
+## Constructors which share code
 ```
 class Bar{
 	int a;
@@ -82,7 +82,7 @@ class Bar{
 ```
 TODO:But why does it not work?
 
-###Solution 1
+### Solution 1
 ```
 class Bar{
 	int a;
@@ -98,7 +98,7 @@ class Bar{
 	}
 };
 ```
-###Solution 2(c++11)
+### Solution 2(c++11)
 ```
 class Bar{
 	int a;

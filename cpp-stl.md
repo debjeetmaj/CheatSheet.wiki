@@ -1,15 +1,15 @@
-#C++ STL cheatsheet
-##Containers
+# C++ STL cheatsheet
+## Containers
 There are three types of container classes in STL, namely
 
 1. **Sequence Containers**      : These maintain the sequence of insertion of elements. eg. deque, array, list, vector, etc.
 2. **Associative Containers**   : Associative containers automatically sort the input,when inserted using some comparator. Eg. set, multiset, map, multimap, etc.
 3. **Container Adapters**       : Special predefined containers for specific usage. eg. stack,queue, priority_queue, etc.
 
-###[vector] (http://www.cplusplus.com/reference/vector/vector/)
+### [Vector](http://www.cplusplus.com/reference/vector/vector/)
 a dynamic array, which resized when more memory is needed
 
-###[deque] (http://www.cplusplus.com/reference/deque/deque/)
+### [Deque](http://www.cplusplus.com/reference/deque/deque/)
 A double ended queue that can grow from both ends, implemented using a dynamic array.
 ```
 #include<deque>
@@ -30,10 +30,10 @@ int main(){
 }
 ```
 
-###[list] (http://www.cplusplus.com/reference/list/list/)
+### [List](http://www.cplusplus.com/reference/list/list/)
 A double ended linked list 
 
-###[set] (http://www.cplusplus.com/reference/set/set/)
+### [Set](http://www.cplusplus.com/reference/set/set/)
 The set is ordered according to the keys, not their absolute position in container. The elements follow a strict ordering at all times. Therefore the keys are unique.
 
 It is implemented as a balanced binary search tree \(a red black tree\), therefore guarantees O(log n) insertion, deletion, search.
@@ -56,7 +56,7 @@ int main(){
 }
 ```
 
-###[map] (http://www.cplusplus.com/reference/map/map/)
+### [Map](http://www.cplusplus.com/reference/map/map/)
 Similar to set, it is a balanced BST but elements are key value pairs. The ordering is again on keys.
 ```
 #include<map>
@@ -119,7 +119,7 @@ int main(){
 ```
 
 
-##Iterators
+## Iterators
 Every container class can be traversed using a iterator, without worrying about the order of container classes.
 
 An iterator points to an object in the container.
@@ -138,8 +138,10 @@ Apart from operators each container has some special methods that return some sp
 2. **end()**    : points to next to last element of container
 3. **cbegin()** : readonly begin
 4. **cend()**   : readonly end
+5. **rbegin()** : Return reverse iterator to reverse beginning
+6. **rend()**   : Return reverse iterator to reverse end
 
 iterators are declared as container::iterator or container::cons_iterator(readonly)
 
-##Algorithms
+## Algorithms
 These are special algorithms available to be used with containers.

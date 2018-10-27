@@ -1,11 +1,11 @@
-#Important c++ points
+# Important c++ points
 Good Links
 
-. [Learncpp](http://www.learncpp.com)
+[Learncpp](http://www.learncpp.com)
 
-##Header Files
+## Header Files
 
-###1. Header Guard
+### 1. Header Guard
 
 Prevents re-inclusion of the same header file from the same file
 ```
@@ -20,14 +20,14 @@ int add(int x, int y); // function prototype for add.h -- don't forget the semic
 // This is the end of the header guard
 #endif
 ```
-###2. Angular vs quotes
+### 2. Angular vs quotes
 ```
 #include <iostream>
 #include "add.h"
 ```
 Here the header file in angular bracket are located in system directories and one in quotes is either in current directory or any include paths specified.
 
-###3. Headers with *.h* and without
+### 3. Headers with *.h* and without
 They are the same but one without *.h* extension have everything defined in **namespace std**. So they should be used over there *.h* counterpart.
 
 *.h* extensions are kept for backward compatibility purposes
@@ -35,16 +35,16 @@ They are the same but one without *.h* extension have everything defined in **na
 #include <stdio.h> // historic header
 #include <cstdio>  // same as above with namespace declaration
 ```
-##Variables
+## Variables
 
-###1. Initialization
+### 1. Initialization
 ```
 int a = 5; // copy initialization
 int b(16); // direct initialization
 int c{17}; // uniform initialization c++11 std
 ```
 Direct initialization is supposed to be better (TODO :Why ?)
-###2. Integers
+### 2. Integers
 
 Following integer types are present but their size is compiler dependent
 >char, short, int , long ,long long(added in c++11)
@@ -54,7 +54,7 @@ c99 introduced fixed width integers and c++11 has adopted it, they are available
 int8_t,int16_t, int32_t, int64_t
 uint8_t,uint16_t, uint32_t, uint64_t
 ```
-##Literals
+## Literals
 ### Runtime and compile time constants
 ```
 constexpr int a = 15+17; // compile time constant
@@ -64,9 +64,9 @@ const int c = b*100; //runtime constant
 ```
 *constexpr introduced in c++11 for disambiguation purposes only*
 
-##Linkage
+## Linkage
 
-###1. Internal(*static*) & External (*extern*) linkage 
+### 1. Internal(*static*) & External (*extern*) linkage 
 The scope of any variable is given by the block where they are declared.
 
 The variables with internal linkage can be used wherever in the file but not outside.
@@ -93,7 +93,7 @@ extern const double PI; //PI has single translational memory in all such usages
 ```
 I feel method 2 is better, [stackoverflow discussion](http://stackoverflow.com/questions/2268749/defining-global-constant-in-c)
 
-##auto keyword
+## auto keyword
 all variables locally defined are implicitly **auto**, so auto keyword had not much use.
 c++11 has special meaning to **auto** keyword, i.e., automatic type deduction
 ```
@@ -107,7 +107,7 @@ for(auto i: c) // for each loop present in c++11 and above
 }
 
 ```
-##Functions
-###inline functions
+## Functions
+### inline functions
 
 

@@ -1,7 +1,7 @@
-#Object Oriented programming
+# Object Oriented programming
 
 Classes in c++ provide us a mechanism with object oriented programming
-##1. Classes good Practice
+## 1. Classes good Practice
 Name of the class should begin by capital.
 
 Unless required explicitly make all data members private and methods public.
@@ -24,7 +24,7 @@ class Color{
 
 }; //Do not miss this semi-colon
 ```
-##2. Constructors
+## 2. Constructors
 Compiler adds a default constructor automatically only if any kind of constructor is not explicitly provided.
 
 Constructors are good for initialization purposes, so keep your init code here.
@@ -74,6 +74,6 @@ class Box{
 	double l=1,b=1,h=1; //can be initialized here itself
 }
 ```
-##3. Destructors
+## 3. Destructors
 
 Called when the object is detroyed, i.e., when you delete it
