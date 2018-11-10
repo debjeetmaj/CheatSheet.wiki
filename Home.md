@@ -8,3 +8,4 @@ Here you can find small points to remember on various programming languages
   * [C++ pitfalls](./cpp-pitfalls)
   * [C++ OOPs concept](./cpp-oops)
   * [C++ STL library](./cpp-stl)
+  * [C++ STL Algorithm library](./cpp-stl-algo)

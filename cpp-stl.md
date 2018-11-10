@@ -155,7 +155,3 @@ vector<int> reverseArray(vector<int> a) {
     return b;
 }
 ```
-
-
-## Algorithms
-These are special algorithms available to be used with containers.
